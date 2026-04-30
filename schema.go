@@ -2864,6 +2864,68 @@ func (l *CloudWatchAlarmDimensionList) UnmarshalJSON(buf []byte) error {
 	}
 	return err
 }
+// ApiGatewayV2StageAccessLogSettings represents the AWS::ApiGatewayV2::Stage.AccessLogSettings CloudFormation property type
+// See http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-apigatewayv2-stage-accesslogsettings.html
+type ApiGatewayV2StageAccessLogSettings struct {
+	// DestinationArn docs: http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-apigatewayv2-stage-accesslogsettings.html#cfn-apigatewayv2-stage-accesslogsettings-destinationarn
+	DestinationArn *StringExpr `json:"DestinationArn,omitempty"`
+	// Format docs: http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-apigatewayv2-stage-accesslogsettings.html#cfn-apigatewayv2-stage-accesslogsettings-format
+	Format *StringExpr `json:"Format,omitempty"`
+}
+
+// ApiGatewayV2StageAccessLogSettingsList represents a list of ApiGatewayV2StageAccessLogSettings
+type ApiGatewayV2StageAccessLogSettingsList []ApiGatewayV2StageAccessLogSettings
+
+// UnmarshalJSON sets the object from the provided JSON representation
+func (l *ApiGatewayV2StageAccessLogSettingsList) UnmarshalJSON(buf []byte) error {
+	item := ApiGatewayV2StageAccessLogSettings{}
+	if err := json.Unmarshal(buf, &item); err == nil {
+		*l = ApiGatewayV2StageAccessLogSettingsList{item}
+		return nil
+	}
+	list := []ApiGatewayV2StageAccessLogSettings{}
+	err := json.Unmarshal(buf, &list)
+	if err == nil {
+		*l = ApiGatewayV2StageAccessLogSettingsList(list)
+		return nil
+	}
+	return err
+}
+
+// ApiGatewayV2StageRouteSettings represents the AWS::ApiGatewayV2::Stage.RouteSettings CloudFormation property type
+// See http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-apigatewayv2-stage-routesettings.html
+type ApiGatewayV2StageRouteSettings struct {
+	// DataTraceEnabled docs: http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-apigatewayv2-stage-routesettings.html#cfn-apigatewayv2-stage-routesettings-datatraceenabled
+	DataTraceEnabled *BoolExpr `json:"DataTraceEnabled,omitempty"`
+	// DetailedMetricsEnabled docs: http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-apigatewayv2-stage-routesettings.html#cfn-apigatewayv2-stage-routesettings-detailedmetricsenabled
+	DetailedMetricsEnabled *BoolExpr `json:"DetailedMetricsEnabled,omitempty"`
+	// LoggingLevel docs: http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-apigatewayv2-stage-routesettings.html#cfn-apigatewayv2-stage-routesettings-logginglevel
+	LoggingLevel *StringExpr `json:"LoggingLevel,omitempty"`
+	// ThrottlingBurstLimit docs: http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-apigatewayv2-stage-routesettings.html#cfn-apigatewayv2-stage-routesettings-throttlingburstlimit
+	ThrottlingBurstLimit *IntegerExpr `json:"ThrottlingBurstLimit,omitempty"`
+	// ThrottlingRateLimit docs: http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-apigatewayv2-stage-routesettings.html#cfn-apigatewayv2-stage-routesettings-throttlingratelimit
+	ThrottlingRateLimit *IntegerExpr `json:"ThrottlingRateLimit,omitempty"`
+}
+
+// ApiGatewayV2StageRouteSettingsList represents a list of ApiGatewayV2StageRouteSettings
+type ApiGatewayV2StageRouteSettingsList []ApiGatewayV2StageRouteSettings
+
+// UnmarshalJSON sets the object from the provided JSON representation
+func (l *ApiGatewayV2StageRouteSettingsList) UnmarshalJSON(buf []byte) error {
+	item := ApiGatewayV2StageRouteSettings{}
+	if err := json.Unmarshal(buf, &item); err == nil {
+		*l = ApiGatewayV2StageRouteSettingsList{item}
+		return nil
+	}
+	list := []ApiGatewayV2StageRouteSettings{}
+	err := json.Unmarshal(buf, &list)
+	if err == nil {
+		*l = ApiGatewayV2StageRouteSettingsList(list)
+		return nil
+	}
+	return err
+}
+
 // CodeBuildProjectArtifacts represents the AWS::CodeBuild::Project.Artifacts CloudFormation property type
 // See http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-codebuild-project-artifacts.html 
 type CodeBuildProjectArtifacts struct {
@@ -20246,6 +20308,38 @@ func (s ElasticBeanstalkApplicationVersion) CfnResourceType() string {
 	
 	return "AWS::ElasticBeanstalk::ApplicationVersion"
 }
+// ApiGatewayV2Stage represents the AWS::ApiGatewayV2::Stage CloudFormation resource type
+// See http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-apigatewayv2-stage.html
+type ApiGatewayV2Stage struct {
+	// AccessLogSettings docs: http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-apigatewayv2-stage.html#cfn-apigatewayv2-stage-accesslogsettings
+	AccessLogSettings *ApiGatewayV2StageAccessLogSettings `json:"AccessLogSettings,omitempty"`
+	// ApiID docs: http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-apigatewayv2-stage.html#cfn-apigatewayv2-stage-apiid
+	ApiID *StringExpr `json:"ApiId,omitempty" validate:"dive,required"`
+	// AutoDeploy docs: http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-apigatewayv2-stage.html#cfn-apigatewayv2-stage-autodeploy
+	AutoDeploy *BoolExpr `json:"AutoDeploy,omitempty"`
+	// ClientCertificateID docs: http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-apigatewayv2-stage.html#cfn-apigatewayv2-stage-clientcertificateid
+	ClientCertificateID *StringExpr `json:"ClientCertificateId,omitempty"`
+	// DefaultRouteSettings docs: http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-apigatewayv2-stage.html#cfn-apigatewayv2-stage-defaultroutesettings
+	DefaultRouteSettings *ApiGatewayV2StageRouteSettings `json:"DefaultRouteSettings,omitempty"`
+	// DeploymentID docs: http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-apigatewayv2-stage.html#cfn-apigatewayv2-stage-deploymentid
+	DeploymentID *StringExpr `json:"DeploymentId,omitempty"`
+	// Description docs: http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-apigatewayv2-stage.html#cfn-apigatewayv2-stage-description
+	Description *StringExpr `json:"Description,omitempty"`
+	// RouteSettings docs: http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-apigatewayv2-stage.html#cfn-apigatewayv2-stage-routesettings
+	RouteSettings interface{} `json:"RouteSettings,omitempty"`
+	// StageName docs: http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-apigatewayv2-stage.html#cfn-apigatewayv2-stage-stagename
+	StageName *StringExpr `json:"StageName,omitempty" validate:"dive,required"`
+	// StageVariables docs: http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-apigatewayv2-stage.html#cfn-apigatewayv2-stage-stagevariables
+	StageVariables interface{} `json:"StageVariables,omitempty"`
+	// Tags docs: http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-apigatewayv2-stage.html#cfn-apigatewayv2-stage-tags
+	Tags interface{} `json:"Tags,omitempty"`
+}
+
+// CfnResourceType returns AWS::ApiGatewayV2::Stage to implement the ResourceProperties interface
+func (s ApiGatewayV2Stage) CfnResourceType() string {
+	return "AWS::ApiGatewayV2::Stage"
+}
+
 // ElasticBeanstalkConfigurationTemplate represents the AWS::ElasticBeanstalk::ConfigurationTemplate CloudFormation resource type
 // See http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-elasticbeanstalk-configurationtemplate.html 
 type ElasticBeanstalkConfigurationTemplate struct {
@@ -23439,6 +23533,8 @@ func NewResourceByType(typeName string) ResourceProperties {
 		return &ElasticBeanstalkApplication{}
 	case "AWS::ElasticBeanstalk::ApplicationVersion":
 		return &ElasticBeanstalkApplicationVersion{}
+	case "AWS::ApiGatewayV2::Stage":
+		return &ApiGatewayV2Stage{}
 	case "AWS::ElasticBeanstalk::ConfigurationTemplate":
 		return &ElasticBeanstalkConfigurationTemplate{}
 	case "AWS::ElasticBeanstalk::Environment":
